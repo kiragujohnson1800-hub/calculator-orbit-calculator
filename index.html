@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>Orbit Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Orbit Calculator home">
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        <span>orbit<span class="brand-light">calc</span></span>
+      </a>
+      <div class="topbar-actions"><div class="topbar-note"><span class="status-dot"></span> Your all-in-one calculator</div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">☼ <span>Light mode</span></button></div>
+    </header>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-heading">WORKSPACE</div>
+        <nav class="mode-nav" aria-label="Calculator modes">
+          <button class="mode-button active" data-mode="basic"><span class="mode-icon">＋</span> Basic</button>
+          <button class="mode-button" data-mode="scientific"><span class="mode-icon">ƒx</span> Scientific</button>
+          <button class="mode-button" data-mode="graphing"><span class="mode-icon">⌁</span> Graphing</button>
+          <button class="mode-button" data-mode="converter"><span class="mode-icon">⇄</span> Converter</button>
+          <button class="mode-button" data-mode="finance"><span class="mode-icon">$</span> Finance</button>
+          <button class="mode-button" data-mode="programmer"><span class="mode-icon">⌘</span> Programmer</button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-tip-icon">✳</div>
+          <p><strong>A little more power.</strong><br>Switch modes to find the right tool for the job.</p>
+        </div>
+      </aside>
+
+      <section class="main-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow" id="mode-eyebrow">QUICK MATH</p>
+            <h1 id="mode-title">Basic calculator</h1>
+          </div>
+          <div class="angle-toggle" id="angle-toggle" aria-label="Angle unit">
+            <button class="angle-button selected" data-angle="DEG">DEG</button>
+            <button class="angle-button" data-angle="RAD">RAD</button>
+          </div>
+        </div>
+
+        <div class="calculator-layout" id="calculator-layout">
+        <section class="tool-panel calculator-panel" id="calculator-panel">
+          <div class="calc-display">
+            <div class="display-meta"><span id="display-mode">BASIC</span><span id="display-angle">DEG</span></div>
+            <input id="expression" class="expression-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Expression" placeholder="0">
+            <div class="result-row"><span class="equals-sign">=</span><output id="result" aria-live="polite">0</output></div>
+            <div class="calc-error" id="calc-error" role="status"></div>
+          </div>
+          <div class="keypad" id="keypad" aria-label="Calculator keypad"></div>
+        </section>
+        <aside class="tool-panel history-panel" id="history-panel" aria-label="Calculation history">
+          <div class="history-heading"><div><p class="eyebrow">YOUR WORK</p><h2>History tape</h2></div><button class="icon-button" id="history-collapse" type="button" aria-expanded="true" aria-label="Collapse history">−</button></div>
+          <div class="history-actions"><button class="secondary-button" id="history-export" type="button">Export .txt</button><button class="secondary-button" id="history-clear" type="button">Clear</button></div>
+          <div class="history-list" id="history-list" aria-live="polite"></div>
+          <p class="history-status" id="history-status" role="status"></p>
+        </aside>
+        </div>
+
+        <section class="tool-panel graph-panel hidden" id="graph-panel">
+          <div class="graph-controls">
+            <div class="graph-equations" id="graph-equations"></div>
+            <div class="graph-actions">
+              <button class="secondary-button" id="add-equation">＋ Add expression</button>
+              <button class="icon-button" id="reset-graph" title="Reset graph view" aria-label="Reset graph view">↺</button>
+            </div>
+            <p class="helper-text">Enter expressions such as <code>sin(x)</code> or <code>x^2 / 4</code>. Use the wheel to zoom and drag to pan.</p>
+          </div>
+          <div class="graph-canvas-wrap">
+            <canvas id="graph-canvas" aria-label="Function graph"></canvas>
+            <div class="graph-badge">x-y PLANE</div>
+          </div>
+        </section>
+
+        <section class="tool-panel converter-panel hidden" id="converter-panel">
+          <div class="panel-intro"><span class="panel-icon">⇄</span><div><h2>Unit converter</h2><p>Convert common measurements instantly.</p></div></div>
+          <div class="converter-tabs" role="tablist" aria-label="Conversion category">
+            <button type="button" class="converter-tab selected" data-category="length" role="tab" aria-selected="true">Length</button>
+            <button type="button" class="converter-tab" data-category="mass" role="tab" aria-selected="false">Weight</button>
+            <button type="button" class="converter-tab" data-category="temperature" role="tab" aria-selected="false">Temperature</button>
+            <button type="button" class="converter-tab" data-category="currency" role="tab" aria-selected="false">Currency</button>
+          </div>
+          <select class="form-select" id="conversion-category">
+            <option value="length">Length</option><option value="mass">Weight</option><option value="temperature">Temperature</option><option value="currency">Currency</option><option value="time">Time</option><option value="data">Digital storage</option>
+          </select>
+          <div class="conversion-grid">
+            <label class="conversion-field"><span class="field-label">FROM</span><input id="conversion-input" type="number" value="1" step="any"><select id="conversion-from" class="form-select"></select></label>
+            <button class="conversion-arrow" id="swap-currencies" type="button" aria-label="Swap units">⇄</button>
+            <label class="conversion-field"><span class="field-label">TO</span><output id="conversion-output" class="conversion-output">—</output><select id="conversion-to" class="form-select"></select></label>
+          </div>
+          <p class="exchange-status" id="exchange-status" role="status"></p>
+        </section>
+
+        <section class="tool-panel finance-panel hidden" id="finance-panel">
+          <div class="panel-intro"><span class="panel-icon">$</span><div><h2>Financial calculators</h2><p>Plan repayments and understand your pricing.</p></div></div>
+          <div class="finance-grid">
+            <section class="finance-card">
+              <h3>Loan / EMI calculator</h3>
+              <div class="finance-fields">
+                <label>Principal<input id="loan-principal" type="number" min="0" step="any" value="25000"></label>
+                <label>Annual interest rate (%)<input id="loan-rate" type="number" min="0" step="any" value="6.5"></label>
+                <label>Tenure<input id="loan-tenure" type="number" min="0" step="any" value="5"></label>
+                <label>Tenure unit<select id="loan-unit" class="form-select"><option value="years">Years</option><option value="months">Months</option></select></label>
+              </div>
+              <div class="finance-results">
+                <div><span>Monthly payment</span><output id="loan-monthly">—</output></div>
+                <div><span>Total interest</span><output id="loan-interest">—</output></div>
+                <div><span>Total payment</span><output id="loan-total">—</output></div>
+              </div>
+            </section>
+            <section class="finance-card">
+              <h3>Profit margin &amp; markup</h3>
+              <div class="finance-fields">
+                <label>Cost<input id="profit-cost" type="number" min="0" step="any" value="60"></label>
+                <label>Revenue<input id="profit-revenue" type="number" min="0" step="any" value="100"></label>
+              </div>
+              <div class="finance-results">
+                <div><span>Profit</span><output id="profit-amount">—</output></div>
+                <div><span>Profit margin</span><output id="profit-margin">—</output></div>
+                <div><span>Markup</span><output id="profit-markup">—</output></div>
+              </div>
+              <p class="helper-text">Margin is profit ÷ revenue. Markup is profit ÷ cost.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="tool-panel programmer-panel hidden" id="programmer-panel">
+          <div class="panel-intro"><span class="panel-icon">⌘</span><div><h2>Programmer calculator</h2><p>Convert number bases and perform bitwise operations.</p></div></div>
+          <label class="field-label" for="programmer-input">VALUE</label>
+          <input id="programmer-input" class="programmer-input" type="text" value="42" autocomplete="off" spellcheck="false">
+          <label class="field-label operand-label" for="programmer-operand">SECOND VALUE / SHIFT COUNT</label>
+          <input id="programmer-operand" class="programmer-input" type="text" value="1" autocomplete="off" spellcheck="false">
+          <div class="base-grid">
+            <div class="base-card"><span>DECIMAL <small>DEC</small></span><output id="base-dec">42</output></div>
+            <div class="base-card"><span>HEXADECIMAL <small>HEX</small></span><output id="base-hex">2A</output></div>
+            <div class="base-card"><span>OCTAL <small>OCT</small></span><output id="base-oct">52</output></div>
+            <div class="base-card"><span>BINARY <small>BIN</small></span><output id="base-bin">101010</output></div>
+          </div>
+          <div class="bitwise-section"><span class="field-label">BITWISE OPERATIONS</span><div class="bitwise-buttons">
+            <button data-bitwise="AND">AND</button><button data-bitwise="OR">OR</button><button data-bitwise="XOR">XOR</button><button data-bitwise="NOT">NOT</button><button data-bitwise="SHL">« SHIFT LEFT</button><button data-bitwise="SHR">» SHIFT RIGHT</button>
+          </div><p class="bitwise-result" id="bitwise-result">Choose an operation to apply it to the values above.</p></div>
+        </section>
+
+        <footer class="content-footer"><span>Made for curious minds.</span><span>Orbit Calculator <span class="footer-dot">·</span> Your math, in motion</span></footer>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
